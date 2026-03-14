@@ -7,6 +7,7 @@ import { updateLastCard } from '@/Manatan/utils/anki';
 import { CropperModal } from '@/Manatan/components/CropperModal';
 import { createPortal } from 'react-dom';
 import { makeToast } from '@/base/utils/Toast';
+import { speakMangaTts } from '@/Manatan/utils/mangaTts';
 
 const calculateFontSize = (text: string, w: number, h: number, isVertical: boolean, settings: any) => {
     const lines = text.split('\n');
@@ -610,6 +611,34 @@ export const TextBox: React.FC<{
         if (e.key === 'Delete') { e.preventDefault(); onDelete(index); }
     };
 
+    const handleMouseEnter = useCallback(() => {
+        setIsLocalHover(true);
+
+        if (settings.mobileMode || isEditing || !settings.mangaHoverTtsEnabled) {
+            return;
+        }
+
+        void speakMangaTts({
+            text: block.text,
+            language: settings.yomitanLanguage,
+            voiceURI: settings.mangaTtsVoiceURI,
+            rate: settings.mangaTtsRate,
+            source: 'hover',
+        });
+    }, [
+        block.text,
+        isEditing,
+        settings.mangaHoverTtsEnabled,
+        settings.mangaTtsRate,
+        settings.mangaTtsVoiceURI,
+        settings.mobileMode,
+        settings.yomitanLanguage,
+    ]);
+
+    const handleMouseLeave = useCallback(() => {
+        setIsLocalHover(false);
+    }, []);
+
     const handleCopy = (e: React.ClipboardEvent) => {
         if (isEditing) return;
 
@@ -675,8 +704,8 @@ export const TextBox: React.FC<{
                 onTouchEnd={handleTouchEnd}
                 onTouchCancel={handleTouchEnd}
                 
-                onMouseEnter={() => setIsLocalHover(true)}
-                onMouseLeave={() => setIsLocalHover(false)}
+                onMouseEnter={handleMouseEnter}
+                onMouseLeave={handleMouseLeave}
                 
                 onMouseUp={handleMouseUpFix}
                 onMouseDown={(e) => {

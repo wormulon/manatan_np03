@@ -1836,6 +1836,24 @@ ${detail}`,
                                 </div>
                             </label>
                             <label style={checkboxLabelStyle}>
+                                <input type="checkbox" checked={localSettings.mangaTtsEnabled} onChange={(e) => handleChange('mangaTtsEnabled', e.target.checked)} style={checkboxInputStyle} />
+                                <div>
+                                    Enable Page Read Aloud
+                                    <div style={{ opacity: 0.6, fontSize: '0.85em' }}>
+                                        Keeps reader TTS armed in supported Windows browsers like Brave and starts reading the visible OCR page.
+                                    </div>
+                                </div>
+                            </label>
+                            <label style={checkboxLabelStyle}>
+                                <input type="checkbox" checked={localSettings.mangaHoverTtsEnabled} onChange={(e) => handleChange('mangaHoverTtsEnabled', e.target.checked)} style={checkboxInputStyle} />
+                                <div>
+                                    Enable Hover Box TTS
+                                    <div style={{ opacity: 0.6, fontSize: '0.85em' }}>
+                                        Speaks the hovered OCR text box so the reader can choose bubble order manually.
+                                    </div>
+                                </div>
+                            </label>
+                            <label style={checkboxLabelStyle}>
                                 <input type="checkbox" checked={localSettings.enableDoubleClickEdit} onChange={(e) => handleChange('enableDoubleClickEdit', e.target.checked)} style={checkboxInputStyle} />
                                 <div>
                                     Enable Double-Click Edit

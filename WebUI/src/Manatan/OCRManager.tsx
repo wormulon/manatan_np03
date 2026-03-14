@@ -5,6 +5,7 @@ import { ImageOverlay } from './components/ImageOverlay';
 import { SettingsModal } from './components/SettingsModal';
 import { SettingsInjector } from './components/SettingsInjector';
 import { YomitanPopup } from './components/YomitanPopup'; 
+import { MangaTtsControls } from './components/MangaTtsControls';
 import { useOCR } from './context/OCRContext';
 import { GlobalDialog } from './components/GlobalDialog';
 import { SetupWizard } from './components/SetupWizard';
@@ -135,6 +136,8 @@ export const OCRManager = () => {
             {images.map(img => (
                 <ImageOverlay key={img.src} img={img} spreadData={getSpreadData(img.src)} />
             ))}
+
+            <MangaTtsControls images={images} />
             
             <YomitanPopup />
 

@@ -112,6 +112,10 @@ export interface Settings {
     mobileMode: boolean;
     soloHoverMode: boolean;
     enableOverlay: boolean;
+    mangaTtsEnabled: boolean;
+    mangaHoverTtsEnabled: boolean;
+    mangaTtsVoiceURI: string;
+    mangaTtsRate: number;
     enableDoubleClickEdit: boolean;
     enableDoubleTapZoom: boolean;
     disableStatusIcon: boolean;
@@ -346,6 +350,10 @@ export const DEFAULT_SETTINGS: Settings = {
     mobileMode: false,
     soloHoverMode: true,
     enableOverlay: true,
+    mangaTtsEnabled: false,
+    mangaHoverTtsEnabled: false,
+    mangaTtsVoiceURI: '',
+    mangaTtsRate: 1,
     enableDoubleClickEdit: false,
     enableDoubleTapZoom: false,
     disableStatusIcon: false,
